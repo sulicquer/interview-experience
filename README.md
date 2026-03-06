@@ -2,7 +2,7 @@
 
 > 互联网大厂算法工程师 · 10 年面试官视角 · 简历深挖完全指南
 
-🔗 **Live Demo**: [GitHub Pages 链接（部署后自动生成）](https://sulicquer.github.io/interview-experience)
+🔗 **Live Demo**: [GitHub Pages 链接](https://sulicquer.github.io/interview-experience)
 
 ---
 

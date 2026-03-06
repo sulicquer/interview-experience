@@ -60,7 +60,7 @@ interview-site/
 
 ---
 
-## 部署方案
+## 部署方案 ✅
 
-- **GitHub Pages**（免费，仓库：`sulicquer/interview-experience`）
-- 网址：`https://sulicquer.github.io/interview-experience`
+- **GitHub Pages**（仓库：`sulicquer/interview-experience`）
+- **网址（已上线）**：https://sulicquer.github.io/interview-experience ✅

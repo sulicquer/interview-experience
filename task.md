@@ -39,6 +39,6 @@
 - [x] 生成 `walkthrough.md`（验收记录）
 - [x] 更新 `task.md`（本文件）
 - [x] 更新 `implementation_plan.md`
-- [x] Git 初始化并 commit（main 分支）
-- [ ] push 到 GitHub（`sulicquer/interview-experience`）
-- [ ] 开启 GitHub Pages
+- [x] Git 初始化并 commit（2个commit）
+- [x] push 到 GitHub（`sulicquer/interview-experience`）✅
+- [x] 开启 GitHub Pages → https://sulicquer.github.io/interview-experience ✅
