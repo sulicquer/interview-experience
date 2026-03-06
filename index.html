@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>破防了：面试官从不问表面问题 | 算法工程师面试经验贴</title>
+  <meta name="description" content="互联网大厂算法工程师10年面试官视角，系统拆解简历深挖的底层逻辑、5大触发信号、四层心理模型与致命追问解析。" />
+  <style>
+/* ============================================================
+   DESIGN SYSTEM — Apple-Inspired Interview Experience
+   ============================================================ */
+
+/* ---------- Reset & Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --bg-card: rgba(255, 255, 255, 0.04);
+    --bg-glass: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.10);
+    --border-glow: rgba(41, 151, 255, 0.35);
+
+    --text-primary: #f5f5f7;
+    --text-secondary: #86868b;
+    --text-tertiary: #515154;
+
+    --accent-blue: #2997ff;
+    --accent-purple: #bf5af2;
+    --accent-gold: #ffd60a;
+    --accent-green: #30d158;
+    --accent-orange: #ff9f0a;
+    --accent-red: #ff453a;
+
+    --gradient-blue: linear-gradient(135deg, #2997ff, #0071e3);
+    --gradient-purple: linear-gradient(135deg, #bf5af2, #9b59b6);
+    --gradient-gold: linear-gradient(135deg, #ffd60a, #ff9f0a);
+    --gradient-hero: linear-gradient(180deg, #0a0a1a 0%, #000000 60%);
+
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 28px;
+    --radius-xl: 40px;
+
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --shadow-glow-blue: 0 0 40px rgba(41, 151, 255, 0.2);
+    --shadow-glow-purple: 0 0 40px rgba(191, 90, 242, 0.2);
+    --shadow-glow-gold: 0 0 40px rgba(255, 214, 10, 0.2);
+
+    --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Progress Bar ---------- */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--gradient-blue);
+    z-index: 1000;
+    transition: width 0.1s linear;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    transition: background var(--transition);
+}
+
+nav.scrolled {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.nav-logo {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-logo .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    animation: pulse 2s infinite;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Hero ---------- */
+#hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(41, 151, 255, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(191, 90, 242, 0.10), transparent),
+        var(--bg-primary);
+}
+
+#hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-blue);
+    background: rgba(41, 151, 255, 0.12);
+    border: 1px solid rgba(41, 151, 255, 0.25);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s forwards 0.2s;
+}
+
+.hero-title {
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s forwards 0.4s;
+}
+
+.hero-title .gradient-text {
+    background: linear-gradient(90deg, #2997ff 0%, #bf5af2 50%, #ffd60a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: clamp(17px, 2.5vw, 21px);
+    font-weight: 400;
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.9s forwards 0.6s;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 56px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s forwards 0.8s;
+}
+
+.hero-tag {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+    cursor: default;
+}
+
+.hero-tag:hover {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s forwards 1.0s;
+}
+
+.hero-stat-item .stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -1px;
+}
+
+.hero-stat-item .stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.hero-scroll {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.9s forwards 1.2s;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.hero-scroll span {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.scroll-arrow {
+    width: 28px;
+    height: 45px;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.scroll-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    animation: scrollDot 2s infinite;
+}
+
+/* ---------- Sections ---------- */
+section {
+    padding: 100px 0;
+    position: relative;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.section-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent-blue);
+    opacity: 0.5;
+}
+
+.section-title {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.section-desc {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--text-secondary);
+    max-width: 680px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+}
+
+/* ---------- Card Grid ---------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--bg-glass);
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: var(--shadow-card);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 18px;
+    display: block;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+}
+
+.card-body {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* Card accent variants */
+.card-blue {
+    border-top: 2px solid var(--accent-blue);
+}
+
+.card-blue:hover {
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.card-purple {
+    border-top: 2px solid var(--accent-purple);
+}
+
+.card-purple:hover {
+    box-shadow: var(--shadow-glow-purple);
+}
+
+.card-gold {
+    border-top: 2px solid var(--accent-gold);
+}
+
+.card-gold:hover {
+    box-shadow: var(--shadow-glow-gold);
+}
+
+.card-green {
+    border-top: 2px solid var(--accent-green);
+}
+
+.card-orange {
+    border-top: 2px solid var(--accent-orange);
+}
+
+.card-red {
+    border-top: 2px solid var(--accent-red);
+}
+
+/* ---------- Big Quote ---------- */
+.big-quote {
+    margin: 60px 0;
+    padding: 48px 56px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: var(--radius-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.big-quote::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 40px;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(41, 151, 255, 0.06);
+    line-height: 1;
+    pointer-events: none;
+    font-family: Georgia, serif;
+}
+
+.big-quote p {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+    position: relative;
+    z-index: 1;
+}
+
+.big-quote .quote-author {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 20px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Signal Cards (numbered) ---------- */
+.signal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.signal-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 28px 32px;
+    transition: all var(--transition);
+}
+
+.signal-item:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(6px);
+}
+
+.signal-number {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.signal-number.blue {
+    background: var(--gradient-blue);
+}
+
+.signal-number.purple {
+    background: var(--gradient-purple);
+}
+
+.signal-number.gold {
+    background: var(--gradient-gold);
+    color: #000;
+}
+
+.signal-number.green {
+    background: linear-gradient(135deg, #30d158, #25a244);
+}
+
+.signal-number.orange {
+    background: linear-gradient(135deg, #ff9f0a, #ff6b00);
+}
+
+.signal-content h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+}
+
+.signal-content p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* ---------- Layer Model (pyramid) ---------- */
+.layer-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.layer-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.layer-item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+}
+
+.layer-item.l1::after {
+    background: var(--accent-blue);
+}
+
+.layer-item.l2::after {
+    background: var(--accent-purple);
+}
+
+.layer-item.l3::after {
+    background: var(--accent-gold);
+}
+
+.layer-item.l4::after {
+    background: var(--accent-green);
+}
+
+.layer-item:hover {
+    transform: translateX(6px);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.layer-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 8px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.layer-badge.l1 {
+    background: rgba(41, 151, 255, 0.15);
+    color: var(--accent-blue);
+}
+
+.layer-badge.l2 {
+    background: rgba(191, 90, 242, 0.15);
+    color: var(--accent-purple);
+}
+
+.layer-badge.l3 {
+    background: rgba(255, 214, 10, 0.15);
+    color: var(--accent-gold);
+}
+
+.layer-badge.l4 {
+    background: rgba(48, 209, 88, 0.15);
+    color: var(--accent-green);
+}
+
+.layer-content h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.layer-content p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.layer-questions {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.q-tag {
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-tertiary);
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+/* ---------- Comparison Table ---------- */
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.compare-table thead tr {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.compare-table th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+}
+
+.compare-table td {
+    padding: 16px 24px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background var(--transition-fast);
+    line-height: 1.6;
+}
+
+.compare-table tr:last-child td {
+    border-bottom: none;
+}
+
+.compare-table tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.compare-table td:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.tag-bad {
+    display: inline-block;
+    font-size: 12px;
+    background: rgba(255, 69, 58, 0.12);
+    color: var(--accent-red);
+    border: 1px solid rgba(255, 69, 58, 0.2);
+    padding: 2px 10px;
+    border-radius: 8px;
+    margin-right: 4px;
+}
+
+.tag-good {
+    display: inline-block;
+    font-size: 12px;
+    background: rgba(48, 209, 88, 0.12);
+    color: var(--accent-green);
+    border: 1px solid rgba(48, 209, 88, 0.2);
+    padding: 2px 10px;
+    border-radius: 8px;
+    margin-right: 4px;
+}
+
+/* ---------- Trigger Points ---------- */
+.trigger-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.trigger-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    text-align: center;
+    transition: all var(--transition);
+}
+
+.trigger-item:hover {
+    transform: translateY(-6px);
+    border-color: rgba(191, 90, 242, 0.4);
+    box-shadow: 0 12px 40px rgba(191, 90, 242, 0.15);
+}
+
+.trigger-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.trigger-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.trigger-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ---------- Question Accordion ---------- */
+.question-group {
+    margin-bottom: 40px;
+}
+
+.question-group-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.question-group-title::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent-blue);
+    border-radius: 2px;
+}
+
+.question-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.question-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: all var(--transition-fast);
+}
+
+.question-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.question-header {
+    padding: 18px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.q-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.q-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.5;
+    flex: 1;
+}
+
+.q-test {
+    font-size: 12px;
+    background: rgba(41, 151, 255, 0.12);
+    color: var(--accent-blue);
+    border: 1px solid rgba(41, 151, 255, 0.2);
+    padding: 3px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 2px;
+}
+
+.question-detail {
+    padding: 0 24px 18px 58px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    display: none;
+}
+
+.question-card.open .question-detail {
+    display: block;
+}
+
+/* ---------- Dimension Cards (Spring Interview) ---------- */
+.dim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.dim-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 36px 32px;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.dim-card::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    opacity: 0.06;
+    transition: opacity var(--transition);
+}
+
+.dim-card.sys::before {
+    background: var(--accent-blue);
+}
+
+.dim-card.game::before {
+    background: var(--accent-purple);
+}
+
+.dim-card.data::before {
+    background: var(--accent-gold);
+}
+
+.dim-card.biz::before {
+    background: var(--accent-green);
+}
+
+.dim-card:hover {
+    transform: translateY(-4px);
+}
+
+.dim-card:hover::before {
+    opacity: 0.12;
+}
+
+.dim-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.dim-card.sys .dim-num {
+    color: var(--accent-blue);
+}
+
+.dim-card.game .dim-num {
+    color: var(--accent-purple);
+}
+
+.dim-card.data .dim-num {
+    color: var(--accent-gold);
+}
+
+.dim-card.biz .dim-num {
+    color: var(--accent-green);
+}
+
+.dim-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+.dim-body {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.dim-example {
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--text-tertiary);
+    line-height: 1.6;
+}
+
+.dim-example strong {
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* ---------- Advice Checklist ---------- */
+.checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.check-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(48, 209, 88, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--accent-green);
+    margin-top: 2px;
+}
+
+/* ---------- Section Divider ---------- */
+.section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+    margin: 0 40px;
+}
+
+/* ---------- Scroll Animations ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+    transition-delay: 0.3s;
+}
+
+.reveal-delay-4 {
+    transition-delay: 0.4s;
+}
+
+.reveal-delay-5 {
+    transition-delay: 0.5s;
+}
+
+/* ---------- Back to Top ---------- */
+#back-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all var(--transition);
+    z-index: 800;
+    color: var(--text-primary);
+    font-size: 18px;
+    text-decoration: none;
+}
+
+#back-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#back-top:hover {
+    background: rgba(41, 151, 255, 0.2);
+    border-color: rgba(41, 151, 255, 0.4);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    padding: 80px 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: var(--bg-secondary);
+}
+
+.footer-quote {
+    font-size: clamp(22px, 3.5vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    line-height: 1.3;
+}
+
+.footer-meta {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    margin-bottom: 32px;
+}
+
+.footer-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.footer-tag {
+    font-size: 12px;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-tertiary);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+}
+
+@keyframes scrollDot {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    60% {
+        transform: translateY(14px);
+        opacity: 0;
+    }
+
+    61% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    nav {
+        padding: 0 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .container {
+        padding: 0 24px;
+    }
+
+    .dim-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-stats {
+        gap: 24px;
+        flex-wrap: wrap;
+    }
+
+    .big-quote {
+        padding: 32px 28px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .question-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .q-test {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .trigger-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-title {
+        letter-spacing: -1px;
+    }
+
+    .compare-table {
+        font-size: 13px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+        padding: 12px 14px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Progress Bar ── -->
+<div id="progress-bar"></div>
+
+<!-- ── Navigation ── -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="dot"></span>
+    算法工程师 · 面试经验贴
+  </div>
+  <ul class="nav-links">
+    <li><a href="#logic">底层逻辑</a></li>
+    <li><a href="#signals">5大信号</a></li>
+    <li><a href="#model">心理模型</a></li>
+    <li><a href="#questions">致命追问</a></li>
+    <li><a href="#attitude">好奇vs质疑</a></li>
+    <li><a href="#perfect">完美陷阱</a></li>
+    <li><a href="#spring">春招实战</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-badge">🔥 互联网大厂算法工程师 · 10年面试官视角</div>
+  <h1 class="hero-title">
+    破防了<br/>
+    <span class="gradient-text">面试官从不问表面问题</span>
+  </h1>
+  <p class="hero-subtitle">
+    简历深挖背后的底层逻辑、心理模型与实战策略——<br/>
+    一个在大厂摸爬滚打十年后写下的复盘
+  </p>
+  <div class="hero-tags">
+    <span class="hero-tag">#简历深挖</span>
+    <span class="hero-tag">#面试技巧</span>
+    <span class="hero-tag">#大厂思维</span>
+    <span class="hero-tag">#春招必读</span>
+    <span class="hero-tag">#算法工程师</span>
+    <span class="hero-tag">#职场成长</span>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat-item">
+      <div class="stat-number" data-target="7">0</div>
+      <div class="stat-label">核心主题</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="stat-number" data-target="10">0</div>
+      <div class="stat-label">年实战经验</div>
+    </div>
+    <div class="hero-stat-item">
+      <div class="stat-number" data-target="40">0</div>
+      <div class="stat-label">+ 致命问题拆解</div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#logic">
+    <span>向下探索</span>
+    <div class="scroll-arrow"><div class="scroll-dot"></div></div>
+  </a>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 1 — 深挖的底层逻辑
+══════════════════════════════════════════ -->
+<section id="logic">
+  <div class="container">
+    <div class="section-eyebrow reveal">CHAPTER 01</div>
+    <h2 class="section-title reveal">深挖不是刁难<br/>是有底层逻辑的</h2>
+    <p class="section-desc reveal">
+      很多候选人觉得面试官深挖简历是在故意为难。但实际上，面试官在做一件非常重要的事：
+      <strong>验证你对自己经历的真实理解程度。</strong>
+    </p>
+
+    <div class="card-grid reveal">
+      <div class="card card-blue">
+        <span class="card-icon">🔍</span>
+        <div class="card-title">简历太容易造假</div>
+        <div class="card-body">一份简历上的每一句话都可能存在三种情况：完全真实且理解深刻、表面真实但理解肤浅、或完全虚假。面试官的工作就是区分这三种情况。</div>
+      </div>
+      <div class="card card-purple">
+        <span class="card-icon">⛓️</span>
+        <div class="card-title">逻辑链条驱动深挖</div>
+        <div class="card-body">深挖遵循清晰逻辑链：「你做了什么」→「你怎么做的」→「为什么这样做」→「你从中学到什么」。通过这四问，迅速判断你是否真正理解自己的工作。</div>
+      </div>
+      <div class="card card-gold">
+        <span class="card-icon">💡</span>
+        <div class="card-title">技能可学，理解力很难补</div>
+        <div class="card-body">缺少某个技能可以学习补齐，但一个人对自己做过的事情理解不深，说明其学习能力、思考能力、反思能力都有问题——这些很难通过培训改变。</div>
+      </div>
+    </div>
+
+    <div class="big-quote reveal">
+      <p>「最好的面试准备不是背答案，而是真正理解自己的经历。当你真正理解时，即使面试官提出了你没预料到的问题，你也能很自然地给出一个合理的答案。」</p>
+      <div class="quote-author">— 算法工程师 · 10年面试官实战总结</div>
+    </div>
+
+    <h3 style="font-size:22px;font-weight:600;color:var(--text-primary);margin-bottom:24px;letter-spacing:-0.3px;" class="reveal">面试官深挖时真正考察的五个维度</h3>
+    <div class="card-grid-2 reveal">
+      <div class="card card-blue"><span class="card-icon">🎯</span><div class="card-title">诚实度</div><div class="card-body">你的表述是真实的吗？你是否在夸大自己的角色？</div></div>
+      <div class="card card-purple"><span class="card-icon">🧩</span><div class="card-title">理解深度</div><div class="card-body">你是否真的理解自己做过的事情？还是只是表面参与？</div></div>
+      <div class="card card-gold"><span class="card-icon">🔄</span><div class="card-title">反思能力</div><div class="card-body">做项目时，你是否会思考为什么这样做、结果说明了什么？</div></div>
+      <div class="card card-green"><span class="card-icon">📈</span><div class="card-title">学习意识</div><div class="card-body">你是否从经历中学到了什么？还是只是简单完成任务？</div></div>
+      <div class="card card-orange"><span class="card-icon">💎</span><div class="card-title">思维严谨度</div><div class="card-body">在描述成就时，逻辑是否清晰、数据是否严谨、结论是否合理？</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 2 — 5大触发信号
+══════════════════════════════════════════ -->
+<section id="signals">
+  <div class="container">
+    <div class="section-eyebrow reveal">CHAPTER 02</div>
+    <h2 class="section-title reveal">简历深挖的<br/>5 大触发信号</h2>
+    <p class="section-desc reveal">
+      面试官不会随机深挖每个细节。他们的追问有明确的"信号源"——理解这5个信号，你就能预判面试官会从哪里发起进攻。
+    </p>
+
+    <div class="signal-list">
+      <div class="signal-item reveal">
+        <div class="signal-number blue">01</div>
+        <div class="signal-content">
+          <h3>描述中的"不匹配感"</h3>
+          <p>职位、工作内容、成就之间存在某种不匹配时，面试官就会产生疑问。比如你说你是"初级运营"，但描述的工作内容听起来像是"运营主管"的职责，或者在相对初级的岗位上取得了显得不那么合理的成就。常见不匹配：职位级别与工作复杂度不匹配、个人贡献与团队成果混淆。</p>
+        </div>
+      </div>
+      <div class="signal-item reveal reveal-delay-1">
+        <div class="signal-number purple">02</div>
+        <div class="signal-content">
+          <h3>数据和数字</h3>
+          <p>面试官对数字特别敏感——数字是最容易造假的，同时也是最有说服力的。"提升转化率30%"——怎么测出来的？基线是什么？"带领10人团队"——这10人是什么时候、为什么要10人？精确数字往往引发更多深挖，但最后反而更有说服力。</p>
+        </div>
+      </div>
+      <div class="signal-item reveal reveal-delay-2">
+        <div class="signal-number gold">03</div>
+        <div class="signal-content">
+          <h3>频繁出现的关键词</h3>
+          <p>如果"优化"、"提升"、"改进"、"创新"在简历中反复出现，面试官就会想看看这些词背后是否有真实的例子和成果。反复说"善于创新"，却只能给出一个模糊的例子，这会让面试官产生怀疑。</p>
+        </div>
+      </div>
+      <div class="signal-item reveal reveal-delay-3">
+        <div class="signal-number green">04</div>
+        <div class="signal-content">
+          <h3>时间节点和转变</h3>
+          <p>为什么在这个时间点换工作？为什么这个项目只做了3个月就结束了？为什么有离职后长期待业的空白期？这些时间节点上的"转变"往往触发面试官的好奇心——他想理解背后的原因。</p>
+        </div>
+      </div>
+      <div class="signal-item reveal reveal-delay-4">
+        <div class="signal-number orange">05</div>
+        <div class="signal-content">
+          <h3>太"完美"的表述</h3>
+          <p>有时候，简历写得越"完美"、越"专业"，反而让面试官产生怀疑。真实的工作经历往往不是那么"光滑"的——真实的项目有挫折、失败、不完美。当简历显得太"光滑"时，面试官会怀疑这是否已经过度打磨、失去了真实性。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-quote reveal" style="border-left-color: var(--accent-purple);">
+      <p>「如果你发现简历上某个地方自己也说不清楚，那它就是面试官必定会深挖的地方。」</p>
+      <div class="quote-author">— 真实建议：提前对这5个信号源做充分准备</div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:20px;letter-spacing:-0.2px;" class="reveal">如何应对这5个信号源</h3>
+    <ul class="checklist reveal">
+      <li><div class="check-icon">✓</div><span>信号一（不匹配感）：主动在简历中解释清楚职责范围，不回避，说清"虽然我是初级岗位，但之所以能推动这个成果，是因为……"</span></li>
+      <li><div class="check-icon">✓</div><span>信号二（数据）：只写你能完全解释来源的数字；不确定的大数字不如一个能完全解释的小数字更有说服力。</span></li>
+      <li><div class="check-icon">✓</div><span>信号三（关键词）：不过度使用高频词；如果说"善于优化"，就要能给出多个具体的、不同领域的优化案例。</span></li>
+      <li><div class="check-icon">✓</div><span>信号四（时间节点）：对任何时间转变，你自己要能清晰讲述其原因，不要让面试官觉得你在回避什么。</span></li>
+      <li><div class="check-icon">✓</div><span>信号五（完美表述）：适当保留一些自然的、个人化的表述，这样深挖时你的口头答案和简历才会自然对应、更真实可信。</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 3 — 面试官心理模型
+══════════════════════════════════════════ -->
+<section id="model">
+  <div class="container">
+    <div class="section-eyebrow reveal">CHAPTER 03</div>
+    <h2 class="section-title reveal">深挖背后的<br/>心理模型：四层验证</h2>
+    <p class="section-desc reveal">
+      当一个资深面试官在深挖你的简历时，他的脑子里运行着一个清晰的心理模型。理解这个模型，你就能理解他为什么会问这些问题、他真正在寻找什么。
+    </p>
+
+    <div class="layer-stack">
+      <div class="layer-item l1 reveal">
+        <div class="layer-badge l1">第一层</div>
+        <div class="layer-content">
+          <h3>验证真实性</h3>
+          <p>这件事是真的吗？你真的做过这个项目吗？这是最重要的基础层，过不了这一层，后面的一切都是白搭。</p>
+          <div class="layer-questions">
+            <span class="q-tag">「你在这个项目中的具体职责是什么？」</span>
+            <span class="q-tag">「你们团队有多少人？」</span>
+            <span class="q-tag">「最后的结果怎样？」</span>
+          </div>
+        </div>
+      </div>
+      <div class="layer-item l2 reveal reveal-delay-1">
+        <div class="layer-badge l2">第二层</div>
+        <div class="layer-content">
+          <h3>验证理解深度</h3>
+          <p>你对这个经历的理解有多深？你是否真的思考过这个经历，还是只是被动地参与了一个项目？</p>
+          <div class="layer-questions">
+            <span class="q-tag">「为什么要做这个项目？」</span>
+            <span class="q-tag">「你为什么选择这样的方案？」</span>
+            <span class="q-tag">「有没有考虑过其他方案？」</span>
+          </div>
+        </div>
+      </div>
+      <div class="layer-item l3 reveal reveal-delay-2">
+        <div class="layer-badge l3">第三层</div>
+        <div class="layer-content">
+          <h3>验证学习能力</h3>
+          <p>你从这个经历中学到了什么？一个能从经历中学习和成长的人，往往比只会执行的员工更有价值。</p>
+          <div class="layer-questions">
+            <span class="q-tag">「这个项目最让你印象深刻的是什么？」</span>
+            <span class="q-tag">「如果重新来过，你会怎样做不同？」</span>
+            <span class="q-tag">「这对你的职业有什么影响？」</span>
+          </div>
+        </div>
+      </div>
+      <div class="layer-item l4 reveal reveal-delay-3">
+        <div class="layer-badge l4">第四层</div>
+        <div class="layer-content">
+          <h3>验证职业素养</h3>
+          <p>从整个描述过程中，反映出什么样的职业素养？这一层是对你整体专业素养的综合评估。</p>
+          <div class="layer-questions">
+            <span class="q-tag">你讲述时是否清晰、有逻辑？</span>
+            <span class="q-tag">描述他人时是否保持专业态度？</span>
+            <span class="q-tag">是否诚实承认不足？</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-quote reveal" style="border-left-color: var(--accent-gold); margin-top: 48px;">
+      <p>「你在这个项目中遇到过什么困难？」——这一个问题，同时在进行四层验证：困难的具体性验证真实性，解决思路验证理解深度，学到什么验证学习能力，讲述态度验证职业素养。</p>
+      <div class="quote-author">— 同一个问题，隐藏四个维度</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 4 — 致命追问解析
+══════════════════════════════════════════ -->
+<section id="questions">
+  <div class="container">
+    <div class="section-eyebrow reveal">CHAPTER 04</div>
+    <h2 class="section-title reveal">致命追问解析<br/>每个问题背后在测什么</h2>
+    <p class="section-desc reveal">
+      有些问题看起来很平常，但实际上是在某个特定维度进行深度测试。这些"致命追问"往往能在一两分钟内，把候选人的真实水平或隐藏的问题暴露出来。
+    </p>
+
+    <!-- 关于成就 -->
+    <div class="question-group reveal">
+      <div class="question-group-title">关于成就的追问</div>
+      <div class="question-cards">
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">🏆</span>
+            <span class="q-text">「你提到的这个30%的增长，和公司整体的增长相比如何？」</span>
+            <span class="q-test">测：相对视角 + 诚实度</span>
+          </div>
+          <div class="question-detail">如果他说他实现了30%的增长，但公司整体增长了50%，那他实际上是落后于平均水平的。一个诚实的候选人会坦诚地承认这一点，而不是回避对比。</div>
+        </div>
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">🔁</span>
+            <span class="q-text">「如果让你现在重新做这个项目，你会怎样做不同？」</span>
+            <span class="q-test">测：自我反思能力</span>
+          </div>
+          <div class="question-detail">如果一个候选人说"我不会做任何改变"，这就很可疑了。真正做过项目的人往往会看到很多事后的改进空间。能清晰说出"哪里做错了"的人，往往具备最强的成长潜力。</div>
+        </div>
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">🤝</span>
+            <span class="q-text">「这个成就中，哪些部分是你个人贡献，哪些是团队或环境的助力？」</span>
+            <span class="q-test">测：自我认知 + 谦虚度</span>
+          </div>
+          <div class="question-detail">真实的候选人会坦诚地分配功劳——既不会把所有功劳都揽到自己身上，也不会过度谦虚。那些试图把所有功劳都归功于自己的候选人，往往在团队中也会有这样的问题。</div>
+        </div>
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">😓</span>
+            <span class="q-text">「在这个项目中，最让你感到无力或沮丧的时刻是什么？」</span>
+            <span class="q-test">测：抗压能力 + 诚实度</span>
+          </div>
+          <div class="question-detail">一个经历过挑战的项目，肯定会有人感到过无力。如果候选人说完全没有，说明要么他没真的做过这个项目，要么他的抗压能力很一般。真正抗压能力强的人，往往能清晰地讲述遇过的困难。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于能力 -->
+    <div class="question-group reveal">
+      <div class="question-group-title">关于能力的追问</div>
+      <div class="question-cards">
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">⚙️</span>
+            <span class="q-text">「你说你精通X技能，能给我讲一个实际场景，说明这个技能解决了什么问题吗？」</span>
+            <span class="q-test">测：知识深度 + 实际应用</span>
+          </div>
+          <div class="question-detail">"精通"这个词很容易被滥用。真正精通某个技能的人，往往能迅速想到具体的应用场景。而只是"学过"或"了解"的人，往往很难举出有说服力的例子。</div>
+        </div>
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">🔀</span>
+            <span class="q-text">「如果这个方案行不通，你的Plan B是什么？」</span>
+            <span class="q-test">测：思维全面性</span>
+          </div>
+          <div class="question-detail">一个只有一套方案的候选人，当面对挫折时往往会陷入困境。而一个有多套备选方案的候选人，往往表现出了更成熟的思维模式。这也是工程师思维的核心：永远有备案。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于职业选择 -->
+    <div class="question-group reveal">
+      <div class="question-group-title">关于职业选择的追问</div>
+      <div class="question-cards">
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">🚪</span>
+            <span class="q-text">「你为什么想离开上一家公司？」</span>
+            <span class="q-test">测：诚实度 + 职业心态</span>
+          </div>
+          <div class="question-detail">如果候选人说的原因特别冠冕堂皇（比如"追求更高的挑战"），同时又缺乏具体细节，就有点可疑。而如果他很坦诚地说"我和上司的管理风格不太一致"或"我在那个岗位上已经没有成长空间了"，反而显得更真实可信。</div>
+        </div>
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">💰</span>
+            <span class="q-text">「如果前公司给你加薪20%，你会回去吗？」</span>
+            <span class="q-test">测：职业决策的真实动力</span>
+          </div>
+          <div class="question-detail">如果候选人立刻说"不会"，并能清晰解释为什么钱不是他最主要的考虑因素，这很好。但如果他犹豫了，说明钱可能真的是他的首要考虑——这本身不是坏事，但至少让我们知道了他的优先级。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于团队 -->
+    <div class="question-group reveal">
+      <div class="question-group-title">关于团队与管理的追问</div>
+      <div class="question-cards">
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">⚔️</span>
+            <span class="q-text">「你和不认可你的人合作过吗？你怎样处理的？」</span>
+            <span class="q-test">测：冲突处理 + EQ</span>
+          </div>
+          <div class="question-detail">高EQ的候选人会讲述他如何理解对方、寻找共识的过程。低EQ的候选人往往会陷入抱怨——说前同事如何不好、环境如何恶劣。这个问题的答案往往直接反映候选人未来的团队协作质量。</div>
+        </div>
+        <div class="question-card" onclick="toggleQ(this)">
+          <div class="question-header">
+            <span class="q-icon">⭐</span>
+            <span class="q-text">「在你认识的人中，谁是你最佩服的同事或上司？他们身上有什么特质？」</span>
+            <span class="q-test">测：品味 + 价值观</span>
+          </div>
+          <div class="question-detail">通过他佩服的人，能看出他看重什么。如果一个候选人只能列举一些非常表面的特质（比如"工作很努力"），说明他的思考还比较浅。真正有洞察力的候选人，会说出一些让人眼前一亮的观察。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 真伪识别 -->
+    <div class="card-grid-2 reveal" style="margin-top:40px;">
+      <div class="card card-green">
+        <span class="card-icon">✅</span>
+        <div class="card-title">真实回答的特征</div>
+        <div class="card-body">
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li>· 细节丰富：记得具体的时间、数字、人名</li>
+            <li>· 自洽性强：不同问题的答案彼此印证</li>
+            <li>· 包含失败或不完美：故事有起伏</li>
+            <li>· 显示出思考的痕迹：展示决策过程</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card card-red">
+        <span class="card-icon">❌</span>
+        <div class="card-title">虚假回答的特征</div>
+        <div class="card-body">
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+            <li>· 模板化：像是提前背好的标准答案</li>
+            <li>· 细节缺失：深入追问时说不清楚</li>
+            <li>· 逻辑跳跃：因果关系不成立</li>
+            <li>· 完美无缺：真实经历不可能没有瑕疵</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 5 — 好奇 vs 质疑
+══════════════════════════════════════════ -->
+<section id="attitude">
+  <div class="container">
+    <div class="section-eyebrow reveal">CHAPTER 05</div>
+    <h2 class="section-title reveal">从「好奇」到「质疑」<br/>面试官什么时候改变态度</h2>
+    <p class="section-desc reveal">
+      面试中有个关键转变点：一开始，面试官对你的简历表现出「好奇」，语气是探索性的、中立的。但在某个时刻，他的态度可能会转变为「质疑」。
+      理解这个转变点，能帮助你主动规避风险。
+    </p>
+
+    <h3 style="font-size:20px;font-weight:600;color:var(--text-primary);margin-bottom:24px;" class="reveal">五个触发质疑的信号</h3>
+    <div class="trigger-grid reveal">
+      <div class="trigger-item">
+        <span class="trigger-icon">⚡</span>
+        <div class="trigger-title">答案与简历不一致</div>
+        <div class="trigger-desc">简历写"主导了项目"，但谈话中显示主要决策是别人做的，你更像是执行者。</div>
+      </div>
+      <div class="trigger-item">
+        <span class="trigger-icon">🧩</span>
+        <div class="trigger-title">故事讲不圆</div>
+        <div class="trigger-desc">讲到一半卡住了，或面试官问"后来怎样了"时，你的回答显得很突兀或断层。</div>
+      </div>
+      <div class="trigger-item">
+        <span class="trigger-icon">🔗</span>
+        <div class="trigger-title">逻辑上的漏洞</div>
+        <div class="trigger-desc">你说"优化了流程，效率提升30%"，但解释为什么能提升时，逻辑在漏洞上说不通。</div>
+      </div>
+      <div class="trigger-item">
+        <span class="trigger-icon">🙈</span>
+        <div class="trigger-title">细节上的闪躲</div>
+        <div class="trigger-desc">被问"最大的失败是什么"时，说"没什么特别大的失败"——这让面试官觉得你在隐藏什么。</div>
+      </div>
+      <div class="trigger-item">
+        <span class="trigger-icon">🛡️</span>
+        <div class="trigger-title">过度防守姿态</div>
+        <div class="trigger-desc">当面试官问深入问题时，你快速给出答案然后试图转移话题，显得紧张和防备。</div>
+      </div>
+    </div>
+
+    <div class="big-quote reveal" style="border-left-color: var(--accent-purple); margin-top:48px;">
+      <p>「一旦产生了「质疑」，就很难再回到「好奇」的状态。面试官往往会带着这份质疑，继续审视你后续的所有答案。所以，避免触发「质疑」这个转变点，往往比在被质疑后再试图反驳更重要。」</p>
+    </div>
+
+    <h3 style="font-size:20px;font-weight:600;color:var(--text-primary);margin-bottom:24px;margin-top:48px;" class="reveal">维持「好奇」状态的五个策略</h3>
+    <div class="card-grid reveal">
+      <div class="card card-blue">
+        <span class="card-icon">🎯</span>
+        <div class="card-title">保持一致性</div>
+        <div class="card-body">简历上写的，和面试中讲的故事，必须在细节上保持一致。不要让同一个经历有两个版本。</div>
+      </div>
+      <div class="card card-purple">
+        <span class="card-icon">📖</span>
+        <div class="card-title">故事要「完整」</div>
+        <div class="card-body">一个完整的故事有起承转合：背景、冲突、解决、结果、反思。确保你能讲出完整的故事。</div>
+      </div>
+      <div class="card card-gold">
+        <span class="card-icon">🔍</span>
+        <div class="card-title">逻辑要清晰</div>
+        <div class="card-body">不是说"我做了X就获得了Y"，而是"因为A的原因，我做了X，所以获得了Y"——因果关系要明确。</div>
+      </div>
+      <div class="card card-green">
+        <span class="card-icon">🙏</span>
+        <div class="card-title">细节上要坦诚</div>
+        <div class="card-body">如果你不知道某个细节，不要装作知道。坦诚地说"这个我不太确定"往往比硬编一个答案更好。</div>
+      </div>
+      <div class="card card-orange">
+        <span class="card-icon">💭</span>
+        <div class="card-title">显示真实思考</div>
+        <div class="card-body">不要显得你在"背答案"。显示你的真实思考过程——"我之前没想过这个问题，但现在被你这样一问……"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 6 — 完美答案被追问
+══════════════════════════════════════════ -->
+<section id="perfect">
+  <div class="container">
+    <div class="section-eyebrow reveal">CHAPTER 06</div>
+    <h2 class="section-title reveal">为什么你觉得<br/>回答完美了，却还被追问？</h2>
+    <p class="section-desc reveal">
+      你觉得你的表述"没问题"，往往是因为你对背景很了解。而面试官不了解这个背景——你的「常识」是面试官的「疑问」。这是一个很容易被忽视的沟通障碍。
+    </p>
+
+    <div class="big-quote reveal">
+      <p>「你在简历上写：优化了用户注册流程，将用户流失率从15%降低到8%。在你脑海中，这句话是清楚的。但从面试官的角度，这句话充满了疑问。」</p>
+    </div>
+
+    <div class="card-grid-2 reveal">
+      <div class="card card-blue">
+        <span class="card-icon">🔢</span>
+        <div class="card-title">表述重点在"数字"</div>
+        <div class="card-body">面试官会追问数字的来源和准确性。强调"提升了30%"，他会问"怎么测出来的"、"基线是什么"、"有没有考虑其他变量"。</div>
+      </div>
+      <div class="card card-purple">
+        <span class="card-icon">⚙️</span>
+        <div class="card-title">表述重点在"过程"</div>
+        <div class="card-body">面试官会追问你在过程中的具体角色和决策。"推动了项目从需求到上线的全过程"——他会问"在哪个环节你贡献最大"。</div>
+      </div>
+      <div class="card card-gold">
+        <span class="card-icon">💡</span>
+        <div class="card-title">表述重点在"创新"</div>
+        <div class="card-body">面试官会追问你的创意来源和改进的逻辑。"创新性地设计了一套新流程"——他会问"为什么用这种设计"、"试过其他方案吗"。</div>
+      </div>
+      <div class="card card-orange">
+        <span class="card-icon">🌫️</span>
+        <div class="card-title">表述过于模糊宽泛</div>
+        <div class="card-body">面试官会追问具体的例子。"提升了团队的工作效率"——他会问"怎么提升的"、"具体提升了多少"、"有没有数据支持"。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:600;color:var(--text-primary);margin:48px 0 20px;letter-spacing:-0.2px;" class="reveal">如何提前为这种追问做准备</h3>
+    <ul class="checklist reveal">
+      <li><div class="check-icon">1</div><span><strong style="color:var(--text-primary)">同时准备"背景版本"</strong>：写简历时，同步在脑海中（或笔记中）准备好完整版本，包括背景、具体做了什么、结果、从中学到什么。</span></li>
+      <li><div class="check-icon">2</div><span><strong style="color:var(--text-primary)">预想可能的追问</strong>：对简历上的每一句话，问自己"如果我是面试官，我会问这个候选人什么问题？"往往能预想到80%的追问。</span></li>
+      <li><div class="check-icon">3</div><span><strong style="color:var(--text-primary)">区分细节的必要性</strong>：学会区分"必须保留的细节"和"可以在面试时再讲的细节"，让简历既简洁又有足够信息。</span></li>
+      <li><div class="check-icon">4</div><span><strong style="color:var(--text-primary)">不要过度打磨措辞</strong>：一个自然的、用自己的话表述出来的成就，往往比精心打磨但不自然的表述更有说服力。</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 7 — 春招实战
+══════════════════════════════════════════ -->
+<section id="spring">
+  <div class="container">
+    <div class="section-eyebrow reveal">CHAPTER 07</div>
+    <h2 class="section-title reveal">春招实战<br/>10分钟识别「水货」候选人</h2>
+    <p class="section-desc reveal">
+      在春招收官的面试间里，面试官每天要看几十份标着"资深"、"专家"、"主导过亿级项目"的简历。
+      真正的资深，不在于做了多少功能，而在于对系统性损耗、多方博弈最优解、数据归因假象的洞察颗粒度。
+    </p>
+
+    <div class="dim-grid reveal">
+      <div class="dim-card sys">
+        <div class="dim-num">维度 01</div>
+        <div class="dim-title">系统性思考</div>
+        <div class="dim-body">你是在解决问题，还是在制造新的熵增？伪资深者只看「得」，真资深者必看「失」。</div>
+        <div class="dim-example">
+          <strong>深挖示例</strong>
+          你在结算页增加了"凑单推荐"，带动5%客单价提升——但这个模块增加了多少毫秒加载时长？在弱网环境下导致了多少高净值用户在临门一脚时流失？是否抢占了高毛利商品的曝光权重？
+        </div>
+      </div>
+      <div class="dim-card game">
+        <div class="dim-num">维度 02</div>
+        <div class="dim-title">博弈论决策</div>
+        <div class="dim-body">在极端约束下，你如何求解最优解？当所有路径都看起来是错的时候，你如何选出那个"最不坏"的决定？</div>
+        <div class="dim-example">
+          <strong>深挖示例</strong>
+          新模型能提升用户人均时长15%，但低俗内容曝光量激增20%，且资源只够支持这一套策略上线——你如何做Trade-off？伪资深者说"加强审核"，真资深者会量化长期风险并设计动态平衡机制。
+        </div>
+      </div>
+      <div class="dim-card data">
+        <div class="dim-num">维度 03</div>
+        <div class="dim-title">数据归因分析</div>
+        <div class="dim-body">数据驱动是PM的标配，但能否识破数据谎言，是资深的试金石。你被「虚荣指标」骗了吗？</div>
+        <div class="dim-example">
+          <strong>深挖示例</strong>
+          "优化反欺诈策略，坏账率降低10%"——坏账率的下降，是因为策略变牛了，还是因为业务部门偷偷把获客重心从"高风险人群"转到了"低风险人群"？这是辛普森悖论。
+        </div>
+      </div>
+      <div class="dim-card biz">
+        <div class="dim-num">维度 04</div>
+        <div class="dim-title">商业闭环思维</div>
+        <div class="dim-body">钱是怎么转回来的？不谈钱的产品经理不是好商人。每一个功能，最终要联系到公司的资产负债表上。</div>
+        <div class="dim-example">
+          <strong>深挖示例</strong>
+          "多端同步文档"功能极受欢迎——但上线后LTV和CAC发生了什么？它如何提高用户迁移成本（续费率+40%）？是否产生了PLG效应让K-Factor从0.1提升到0.3？服务器带宽成本是否可控？
+        </div>
+      </div>
+    </div>
+
+    <div class="big-quote reveal" style="border-left-color: var(--accent-green); margin-top:48px;">
+      <p>「大部分人在准备面试时，都在用记忆代替思考。你在背诵你做过的事，而面试官在测试你的思维边界。简历的真正风险，不在于你没做过大项目，而在于你没想透那些小细节背后的宏大逻辑。」</p>
+      <div class="quote-author">— 春招给求职者的核心建议</div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:600;color:var(--text-primary);margin:48px 0 20px;" class="reveal">是时候做一次压力测试了</h3>
+    <ul class="checklist reveal">
+      <li><div class="check-icon">?</div><span>你是否无法清晰描述出某个决策背后的系统性损耗？</span></li>
+      <li><div class="check-icon">?</div><span>对简历上的数据提升，你是否无法进行多维度的结构化拆解？</span></li>
+      <li><div class="check-icon">?</div><span>面对"如果重来一次，你会怎么做"这种问题时，你是否只能给出微调建议？</span></li>
+    </ul>
+
+    <div class="big-quote reveal" style="border-left-color: var(--accent-blue); margin-top:32px;">
+      <p>如果你发现自己任意一项回答是"是"，你需要的不是润色文字——而是重构底层逻辑。</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-quote reveal">
+    深挖不再是威胁<br/>
+    而是你展现深度和专业素养的舞台
+  </div>
+  <div class="footer-meta reveal">算法工程师 · 互联网大厂 10年面试官实战总结 · 2026</div>
+  <div class="footer-tags reveal">
+    <span class="footer-tag">#简历深挖</span>
+    <span class="footer-tag">#面试技巧</span>
+    <span class="footer-tag">#大厂思维</span>
+    <span class="footer-tag">#系统论</span>
+    <span class="footer-tag">#博弈论</span>
+    <span class="footer-tag">#数据归因</span>
+    <span class="footer-tag">#职业成长</span>
+  </div>
+</footer>
+
+<!-- ── Back to Top ── -->
+<a id="back-top" href="#hero" title="返回顶部">↑</a>
+
+<script>
+/* ============================================================
+   SCRIPT.JS — Interview Experience Page Interactions
+   ============================================================ */
+
+'use strict';
+
+// ── Progress Bar ──────────────────────────────────────────────
+const progressBar = document.getElementById('progress-bar');
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressBar.style.width = progress + '%';
+}
+
+// ── Navbar scroll ─────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+function updateNavbar() {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+}
+
+// ── Active nav links ──────────────────────────────────────────
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+
+function updateNavLinks() {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 100;
+    if (window.scrollY >= top) {
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+}
+
+// ── Back to Top ───────────────────────────────────────────────
+const backTop = document.getElementById('back-top');
+function updateBackTop() {
+  if (window.scrollY > 500) {
+    backTop.classList.add('visible');
+  } else {
+    backTop.classList.remove('visible');
+  }
+}
+
+// ── Scroll Animations (Intersection Observer) ─────────────────
+const revealElems = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+revealElems.forEach(el => revealObserver.observe(el));
+
+// ── Counter Animation ─────────────────────────────────────────
+function animateCounter(el, target, duration = 1200) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) {
+      el.textContent = target;
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(start);
+    }
+  }, 16);
+}
+
+const counterEls = document.querySelectorAll('.stat-number[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const target = parseInt(entry.target.getAttribute('data-target'), 10);
+      animateCounter(entry.target, target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+counterEls.forEach(el => counterObserver.observe(el));
+
+// ── Question Accordion ────────────────────────────────────────
+function toggleQ(card) {
+  const isOpen = card.classList.contains('open');
+  // close all
+  document.querySelectorAll('.question-card.open').forEach(c => c.classList.remove('open'));
+  // open clicked if it wasn't open
+  if (!isOpen) {
+    card.classList.add('open');
+  }
+}
+// expose globally (used inline in HTML onclick)
+window.toggleQ = toggleQ;
+
+// ── Canvas Particle Background ────────────────────────────────
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let animId;
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+
+function createParticles(count) {
+  particles = [];
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.3,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.5 + 0.1,
+      color: Math.random() < 0.5 ? '41,151,255' : '191,90,242'
+    });
+  }
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(41,151,255,${0.06 * (1 - dist / 120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // draw particles
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+    ctx.fill();
+
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+  });
+
+  animId = requestAnimationFrame(drawParticles);
+}
+
+function initCanvas() {
+  resizeCanvas();
+  createParticles(80);
+  if (animId) cancelAnimationFrame(animId);
+  drawParticles();
+}
+
+// Pause animation when hero is out of view
+const heroSection = document.getElementById('hero');
+const heroObserver = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    if (!animId) drawParticles();
+  } else {
+    cancelAnimationFrame(animId);
+    animId = null;
+  }
+}, { threshold: 0 });
+heroObserver.observe(heroSection);
+
+// ── Smooth Scroll ─────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (target) {
+      const offset = target.offsetTop - 64;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
+  });
+});
+
+// ── Throttle ──────────────────────────────────────────────────
+function throttle(fn, ms) {
+  let last = 0;
+  return function(...args) {
+    const now = Date.now();
+    if (now - last >= ms) {
+      last = now;
+      fn.apply(this, args);
+    }
+  };
+}
+
+// ── Event Listeners ───────────────────────────────────────────
+window.addEventListener('scroll', throttle(() => {
+  updateProgress();
+  updateNavbar();
+  updateNavLinks();
+  updateBackTop();
+}, 16));
+
+window.addEventListener('resize', throttle(() => {
+  resizeCanvas();
+  createParticles(80);
+}, 200));
+
+// ── Init ──────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  updateProgress();
+  updateNavbar();
+  updateNavLinks();
+  initCanvas();
+});
+
+</script>
+</body>
+</html>
